@@ -1,0 +1,46 @@
+{
+  "schema": "dir-retire/request/v1",
+  "name": "fully-decommissioned-volume",
+  "now": "2026-12-03T00:00:00Z",
+  "deletion_deadline": "2026-11-20T00:00:00Z",
+  "disk": {
+    "path": "disk.img",
+    "block_size": 4096,
+    "size": 32768
+  },
+  "files": [
+    {
+      "path": "/retire-volume/data-0.bin",
+      "state": "deleted",
+      "deleted_at": "2026-10-01T00:00:00Z",
+      "extents": [
+        {
+          "start": 0,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "path": "/retire-volume/data-1.bin",
+      "state": "deleted",
+      "deleted_at": "2026-10-02T00:00:00Z",
+      "extents": [
+        {
+          "start": 4,
+          "length": 2
+        }
+      ]
+    }
+  ],
+  "shared_blocks": [
+    {
+      "block": 6,
+      "holders": [
+        "file:/retire-volume/data-0.bin",
+        "file:/retire-volume/data-1.bin"
+      ],
+      "refcount": 2
+    }
+  ],
+  "snapshots": []
+}

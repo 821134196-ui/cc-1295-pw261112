@@ -32,3 +32,8 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# dir-retire generated artifacts and test scratch
+/out/
+/tests/_tmp_test_runs/
+*.pyc

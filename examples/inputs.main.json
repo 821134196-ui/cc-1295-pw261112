@@ -1,0 +1,159 @@
+{
+  "schema": "dir-retire/request/v1",
+  "name": "main-shared-snapshot-scenario",
+  "now": "2026-12-03T00:00:00Z",
+  "deletion_deadline": "2026-11-20T00:00:00Z",
+  "disk": {
+    "path": "disk.img",
+    "block_size": 4096,
+    "size": 98304
+  },
+  "files": [
+    {
+      "path": "/srv/app/bin/app",
+      "state": "live",
+      "extents": [
+        {
+          "start": 0,
+          "length": 2
+        },
+        {
+          "start": 8,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "path": "/srv/app/data.db",
+      "state": "live",
+      "extents": [
+        {
+          "start": 2,
+          "length": 2
+        }
+      ]
+    },
+    {
+      "path": "/etc/retire/retire.conf",
+      "state": "live",
+      "extents": [
+        {
+          "start": 4,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "path": "/trash/old-audit.log",
+      "state": "deleted",
+      "deleted_at": "2026-10-01T00:00:00Z",
+      "extents": [
+        {
+          "start": 5,
+          "length": 2
+        }
+      ]
+    },
+    {
+      "path": "/trash/old-cache.tmp",
+      "state": "deleted",
+      "deleted_at": "2026-11-25T00:00:00Z",
+      "extents": [
+        {
+          "start": 7,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "path": "/trash/old-export.bin",
+      "state": "deleted",
+      "deleted_at": "2026-09-15T00:00:00Z",
+      "extents": [
+        {
+          "start": 9,
+          "length": 3
+        }
+      ]
+    },
+    {
+      "path": "/trash/old-snap-like.dat",
+      "state": "deleted",
+      "deleted_at": "2026-08-01T00:00:00Z",
+      "extents": [
+        {
+          "start": 19,
+          "length": 2
+        }
+      ]
+    }
+  ],
+  "shared_blocks": [
+    {
+      "block": 12,
+      "holders": [
+        "file:/srv/app/data.db",
+        "file:/trash/old-export.bin"
+      ],
+      "refcount": 2,
+      "note": "dedup chunk shared by a LIVE db and a deleted export"
+    },
+    {
+      "block": 13,
+      "holders": [
+        "file:/trash/old-audit.log",
+        "file:/trash/old-export.bin"
+      ],
+      "refcount": 2,
+      "note": "shared only by two matured deleted files -> releasable"
+    },
+    {
+      "block": 14,
+      "holders": [
+        "snapshot:snap-base",
+        "file:/trash/old-audit.log"
+      ],
+      "refcount": 2,
+      "note": "shared with an active snapshot -> protected"
+    },
+    {
+      "block": 15,
+      "holders": [
+        "snapshot:snap-base",
+        "snapshot:snap-weekly"
+      ],
+      "refcount": 2,
+      "note": "shared by two active snapshots -> protected"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap-base",
+      "created_at": "2026-10-15T00:00:00Z",
+      "pinned": [
+        {
+          "start": 14,
+          "length": 2
+        },
+        {
+          "start": 18,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "id": "snap-weekly",
+      "created_at": "2026-11-10T00:00:00Z",
+      "pinned": [
+        {
+          "start": 16,
+          "length": 2
+        },
+        {
+          "start": 15,
+          "length": 1
+        }
+      ]
+    }
+  ]
+}
